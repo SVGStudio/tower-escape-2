@@ -27,6 +27,9 @@ section{position:relative}
 .barre nav a{padding:10px 12px;text-decoration:none;font-weight:800}
 .barre nav a:hover{color:var(--or)}
 
+#ouvrir-compte{flex:none;max-width:45vw;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--or);color:var(--encre);font:800 16px Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#ouvrir-compte:hover{background:#fff}
+
 .titre{color:var(--or);-webkit-text-stroke:.2em var(--encre);paint-order:stroke fill;filter:drop-shadow(0 .07em 0 var(--encre))}
 .jouer{display:inline-block;padding:20px 40px 22px;border:5px solid var(--encre);border-radius:24px;background:linear-gradient(#52d466 48%,var(--vert) 48%);box-shadow:0 8px 0 var(--encre);color:#fff;font-size:clamp(25px,3vw,34px);text-decoration:none;text-shadow:0 3px 0 var(--encre),2px 0 0 var(--encre),-2px 0 0 var(--encre),0 -2px 0 var(--encre);transition:transform .12s,box-shadow .12s}
 .jouer:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--encre)}
@@ -82,14 +85,33 @@ kbd{display:grid;place-items:center;min-width:60px;height:60px;padding:0 16px;bo
 
 footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 
-dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
-dialog[open]{display:flex;flex-direction:column}
+#lecteur{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
+#lecteur[open]{display:flex;flex-direction:column}
 .outils{display:flex;justify-content:space-between;flex:none;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--encre)}
 .outils button{min-height:44px;padding:0 18px;border:0;background:none;color:#fff;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
 .outils button:hover{color:var(--or)}
 .outils button:focus-visible{outline-offset:-5px}
 #cadre{flex:1;min-height:0;background:#000}
 #cadre iframe{display:block;width:100%;height:100%;border:0}
+
+#compte{width:min(440px,100% - 32px);padding:0;border:5px solid var(--encre);border-radius:24px;background:var(--clair);color:var(--encre)}
+#compte::backdrop{background:rgb(43 23 69/.75)}
+#compte .contenu{position:relative;padding:26px 26px 28px}
+#compte h2{padding-right:44px;font-size:30px}
+#compte p{margin-top:12px}
+#compte button{min-height:48px;border-radius:14px;font:800 17px Nunito,system-ui,sans-serif;cursor:pointer}
+#compte button:disabled{opacity:.6;cursor:default}
+#compte #compte-fermer{position:absolute;top:16px;right:16px;width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:30px;line-height:1}
+#compte-google,#compte-quitter{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:20px;border:3px solid var(--encre);background:#fff;color:var(--encre)}
+#compte-google:hover:enabled,#compte-quitter:hover:enabled{background:var(--or)}
+#compte small{display:block;margin-top:14px;font-size:14px}
+#compte-nom{font-size:20px;font-weight:800}
+#compte dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#compte dl div{padding:10px 16px 12px;border-radius:14px;background:var(--nuit);color:#fff}
+#compte dd{font:400 26px/1.1 var(--bulle);color:var(--or)}
+#compte-message:empty{display:none}
+#compte-message{font-size:16px}
+
 body:has(dialog[open]){overflow:hidden}
 
 @media(max-width:900px){

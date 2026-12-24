@@ -5,8 +5,14 @@
   const plein = document.getElementById('plein');
   if (!lecteur.showModal) return;
 
-  const ouvrir = () => {
+  const ouvrir = async () => {
     if (lecteur.open) return;
+    cadre.replaceChildren();
+    document.querySelectorAll('video').forEach((v) => v.pause());
+    lecteur.showModal();
+    // Le jeu lit sa sauvegarde au lancement : attendre celle du compte (voir compte.js)
+    if (window.compte) await window.compte.avantJeu();
+    if (!lecteur.open || cadre.firstElementChild) return;
     const jeu = document.createElement('iframe');
     jeu.src = 'jeu/index.html';
     jeu.title = 'Tower Escape 2';
@@ -14,8 +20,6 @@
     // Le clavier doit aller au jeu, pas à la page
     jeu.addEventListener('load', () => jeu.contentWindow.focus());
     cadre.replaceChildren(jeu);
-    document.querySelectorAll('video').forEach((v) => v.pause());
-    lecteur.showModal();
   };
 
   // Retirer l'iframe arrête le jeu et sa musique
@@ -23,6 +27,7 @@
     if (document.fullscreenElement) document.exitFullscreen();
     if (lecteur.open) lecteur.close();
     cadre.replaceChildren();
+    if (window.compte) window.compte.apresJeu();
   };
 
   // Le bouton « retour » du navigateur ferme le jeu au lieu de quitter le site
