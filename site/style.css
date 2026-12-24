@@ -114,3 +114,4 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-height:520px) and (min-width:761px){.hero{height:430px}.accroche{top:42%}.accroche p{margin:10px 0 14px;font-size:16px}.hero h1{font-size:44px}.jouer{padding:12px 30px 14px}.accroche small{margin-top:18px}.scene{width:min(330px,34%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.he{animation:none}.jouer{transition:none}}
 .uni{white-space:nowrap}
+@media(min-width:1001px) and (max-width:1300px){.accroche{left:130px;width:38%}.scene{right:90px}}
