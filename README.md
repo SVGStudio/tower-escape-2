@@ -12,12 +12,11 @@ Site officiel de Tower Escape 2, avec le jeu jouable dans le navigateur.
 La sauvegarde reste dans le navigateur du joueur (clé `TourInfinie`). Garder la même adresse de site pour que les joueurs ne perdent pas leur progression.
 
 ## Comptes joueurs
-Les joueurs peuvent se connecter avec Google pour retrouver leur progression sur tous leurs appareils. Le jeu marche aussi sans compte.
+Les joueurs peuvent se connecter avec leur e-mail et un mot de passe pour retrouver leur progression sur tous leurs appareils. Le jeu marche aussi sans compte.
 
 - `site/compte.js` gère la connexion et recopie la sauvegarde du jeu dans Supabase. Rien n'est ajouté dans `jeu/`.
-- Projet Supabase : `SVG-Studios---Site`, table `sauvegardes_jeux`. Chaque joueur ne voit que sa ligne.
-- La clé écrite dans `site/compte.js` est publique. Ne jamais mettre dans ce dépôt le secret Google ni la clé `service_role`.
-- Si l'adresse du site change, l'ajouter dans Supabase : Authentication > URL Configuration > Redirect URLs.
+- Les comptes sont ceux du site de SVG Studio (projet Supabase `SVG-Studios---Site`). La progression est dans la table `sauvegardes_jeux`. Chaque joueur ne voit que sa ligne.
+- La clé écrite dans `site/compte.js` est publique. Ne jamais mettre dans ce dépôt la clé `service_role`.
 - Si deux appareils ont joué chacun de leur côté, la progression la plus avancée est gardée, avec le meilleur record.
 
 ## Tester sur son ordinateur

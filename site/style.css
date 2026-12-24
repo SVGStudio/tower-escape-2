@@ -102,8 +102,14 @@ footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 #compte button{min-height:48px;border-radius:14px;font:800 17px Nunito,system-ui,sans-serif;cursor:pointer}
 #compte button:disabled{opacity:.6;cursor:default}
 #compte #compte-fermer{position:absolute;top:16px;right:16px;width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:30px;line-height:1}
-#compte-google,#compte-quitter{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:20px;border:3px solid var(--encre);background:#fff;color:var(--encre)}
-#compte-google:hover:enabled,#compte-quitter:hover:enabled{background:var(--or)}
+#compte{max-height:calc(100dvh - 32px);overflow-y:auto}
+#compte label{display:block;margin-top:14px;font-weight:800}
+#compte [hidden]{display:none}
+#compte input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 14px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:inherit;font:600 17px Nunito,system-ui,sans-serif}
+#compte-valider,#compte-quitter{width:100%;margin-top:20px;border:3px solid var(--encre);background:#fff;color:var(--encre)}
+#compte #compte-valider{background:var(--or)}
+#compte-valider:hover:enabled,#compte-quitter:hover:enabled{filter:brightness(1.08)}
+#compte #compte-mode{width:100%;margin-top:6px;border:0;background:none;color:inherit;text-decoration:underline}
 #compte small{display:block;margin-top:14px;font-size:14px}
 #compte-nom{font-size:20px;font-weight:800}
 #compte dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
