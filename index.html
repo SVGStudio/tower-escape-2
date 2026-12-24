@@ -144,24 +144,14 @@
         <p id="classement-etat" role="status"></p>
         <button type="button" id="classement-reessayer" hidden>Réessayer</button>
         <table id="classement-liste" hidden>
-          <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Record</th></tr></thead>
+          <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Score</th><th scope="col">Temps</th></tr></thead>
           <tbody></tbody>
         </table>
         <div id="classement-invite" hidden>
-          <p>Connecte-toi pour entrer dans le classement avec ton record.</p>
+          <p>Connecte-toi : ton record entre tout seul dans le classement, avec le pseudo de ton compte.</p>
           <button type="button" id="classement-connexion">Se connecter</button>
         </div>
-        <form id="classement-form" hidden>
-          <label>Pseudo public <input id="classement-pseudo" type="text" autocomplete="off" minlength="3" maxlength="20" required></label>
-          <small>Tout le monde verra ce pseudo et ton record. N'utilise pas ton vrai nom.</small>
-          <button type="submit" id="classement-valider">Entrer dans le classement</button>
-        </form>
-        <div id="classement-moi" hidden>
-          <p id="classement-place"></p>
-          <button type="button" id="classement-changer">Changer de pseudo</button>
-          <button type="button" id="classement-quitter">Quitter le classement</button>
-        </div>
-        <p id="classement-message" role="status"></p>
+        <p id="classement-moi" hidden></p>
       </div>
     </section>
     <section class="ecran" data-ecran="commandes" hidden>
@@ -185,10 +175,10 @@
     <h2 id="compte-titre">Ton compte</h2>
     <form id="compte-connexion">
       <p>Connecte-toi pour retrouver ton or, tes améliorations et ton record sur ordinateur et sur téléphone. Ton compte du site SVG Studio marche ici aussi.</p>
-      <label id="compte-champ-pseudo" hidden>Pseudo <input id="compte-pseudo" type="text" autocomplete="nickname" maxlength="24" required disabled></label>
+      <label id="compte-champ-pseudo" hidden>Pseudo <input id="compte-pseudo" type="text" autocomplete="nickname" minlength="2" maxlength="24" pattern="[^@]*" title="Sans @" required disabled></label>
       <label>Adresse e-mail <input id="compte-email" type="email" autocomplete="username" required></label>
       <label>Mot de passe <input id="compte-mdp" type="password" autocomplete="current-password" required></label>
-      <small id="compte-aide-mdp" hidden>8 caractères au minimum. SVG Studio garde ton pseudo, ton <span class="uni">adresse e-mail</span> et ta progression, juste pour ton compte.</small>
+      <small id="compte-aide-mdp" hidden>8 caractères au minimum. Ton pseudo, ton record et ton temps s'affichent dans le classement public. Ton <span class="uni">adresse e-mail</span> et le reste de ta progression restent privés.</small>
       <button type="submit" id="compte-valider">Se connecter</button>
       <button type="button" id="compte-mode">Créer un compte</button>
     </form>
@@ -198,6 +188,10 @@
         <div><dt>Or</dt><dd id="compte-or"></dd></div>
         <div><dt>Record</dt><dd id="compte-record"></dd></div>
       </dl>
+      <form id="compte-renommer">
+        <label>Pseudo, visible dans le classement <input id="compte-nouveau-pseudo" type="text" autocomplete="nickname" minlength="2" maxlength="24" pattern="[^@]*" title="Sans @" required></label>
+        <button type="submit" id="compte-renommer-valider">Changer de pseudo</button>
+      </form>
       <button type="button" id="compte-quitter">Se déconnecter</button>
     </div>
     <p id="compte-message" role="status"></p>

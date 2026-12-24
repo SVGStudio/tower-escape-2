@@ -113,18 +113,15 @@ footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 .panneau button{min-height:48px;margin-top:12px;padding:0 18px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:var(--encre);font:800 17px Nunito,system-ui,sans-serif;cursor:pointer}
 .panneau button:hover:enabled{filter:brightness(1.08)}
 .panneau button:disabled{opacity:.6;cursor:default}
-.panneau #classement-valider,.panneau #classement-connexion{width:100%;background:var(--or)}
+.panneau #classement-connexion{width:100%;background:var(--or)}
 .panneau table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:18px;font-weight:800}
 .panneau th{padding:0 14px;font-size:14px;text-align:left}
 .panneau td{padding:10px 14px;background:#fff;overflow-wrap:anywhere}
 .panneau td:first-child{width:76px;border-radius:12px 0 0 12px;font:400 20px/1.2 var(--bulle)}
 .panneau td:last-child{border-radius:0 12px 12px 0;white-space:nowrap}
-.panneau :is(th,td):last-child{text-align:right}
+.panneau :is(th,td):nth-child(n+3){text-align:right;white-space:nowrap}
 .panneau .moi td{background:var(--or)}
-#classement-invite,#classement-form,#classement-moi,#classement-message{margin-top:16px}
-.panneau label{display:block;font-weight:800}
-.panneau input{display:block;width:100%;min-height:48px;margin:4px 0 8px;padding:0 14px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:inherit;font:600 17px Nunito,system-ui,sans-serif}
-.panneau small{display:block;font-size:14px}
+#classement-invite,#classement-moi{margin-top:16px}
 .panneau dl{display:grid;gap:16px;margin-bottom:18px}
 .panneau dl div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px}
 .panneau dt{display:flex;gap:8px}
@@ -135,6 +132,9 @@ footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 @media(max-width:640px){
   .menu{grid-template-columns:minmax(0,420px)}
   .menu .heros{width:min(130px,20svh);margin-inline:auto}
+  .panneau :is(th,td){padding-inline:8px}
+  .panneau td:first-child{width:48px}
+  .panneau table{font-size:16px}
   .boutons button{padding-inline:4px;font-size:clamp(15px,4.6vw,19px)}
 }
 @media(max-height:520px){
@@ -157,11 +157,12 @@ footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 #compte label{display:block;margin-top:14px;font-weight:800}
 #compte [hidden]{display:none}
 #compte input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 14px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:inherit;font:600 17px Nunito,system-ui,sans-serif}
-#compte-valider,#compte-quitter{width:100%;margin-top:20px;border:3px solid var(--encre);background:#fff;color:var(--encre)}
+#compte-valider,#compte-quitter,#compte-renommer-valider{width:100%;margin-top:20px;border:3px solid var(--encre);background:#fff;color:var(--encre)}
 #compte #compte-valider{background:var(--or)}
-#compte-valider:hover:enabled,#compte-quitter:hover:enabled{filter:brightness(1.08)}
+#compte-valider:hover:enabled,#compte-quitter:hover:enabled,#compte-renommer-valider:hover:enabled{filter:brightness(1.08)}
 #compte #compte-mode{width:100%;margin-top:6px;border:0;background:none;color:inherit;text-decoration:underline}
 #compte small{display:block;margin-top:14px;font-size:14px}
+#compte #compte-renommer-valider{margin-top:10px}
 #compte-nom{font-size:20px;font-weight:800}
 #compte dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 #compte dl div{padding:10px 16px 12px;border-radius:14px;background:var(--nuit);color:#fff}
@@ -194,3 +195,4 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.he,.menu .heros{animation:none}.jouer{transition:none}}
 .uni{white-space:nowrap}
 @media(min-width:1001px) and (max-width:1300px){.accroche{left:130px;width:38%}.scene{right:90px}}
+@media(max-width:359px){.ecran{width:calc(100% - 20px)}.panneau{padding:10px}.panneau table{font-size:15px}.panneau :is(th,td){padding-inline:5px}.panneau td:first-child{width:36px}.ecran .titre{font-size:36px}}

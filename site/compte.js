@@ -9,7 +9,7 @@ window.compte = (() => {
   const CLE_SESSION = 'sb-dhifpnldgztsaavfcckn-auth-token';
   const TABLE = 'sauvegardes_jeux';
   const JEU = 'tower-escape-2';
-  const CLES_JEU = ['TourInfinie', 'TourInfinieJour']; // progression, cadeau quotidien
+  const CLES_JEU = ['TourInfinie', 'TourInfinieJour', 'TourInfinieTemps']; // progression, cadeau quotidien, temps du record (voir site.js)
   const CLE_REPERE = 'TourInfinieCompte'; // dernier état commun entre ce navigateur et le compte
 
   const $ = (id) => document.getElementById(id);
@@ -54,7 +54,12 @@ window.compte = (() => {
     const garde = ecart >= 0 ? a : b;
     if (!garde.TourInfinie) return garde;
     const Record = Math.max(Number(pa.Record) || 0, Number(pb.Record) || 0);
-    return { ...garde, TourInfinie: { ...garde.TourInfinie, Record } };
+    const fusion = { ...garde, TourInfinie: { ...garde.TourInfinie, Record } };
+    // Le temps doit être celui du record gardé ; à record égal, le plus rapide
+    const temps = [a.TourInfinieTemps, b.TourInfinieTemps].filter((t) => t && t.Record === Record);
+    temps.sort((x, y) => x.Temps - y.Temps);
+    if (temps.length) fusion.TourInfinieTemps = temps[0]; else delete fusion.TourInfinieTemps;
+    return fusion;
   };
 
   // --- Synchronisation ---
@@ -226,6 +231,27 @@ window.compte = (() => {
 
   const ouvrir = () => { afficher(); fenetre.showModal(); };
   bouton.addEventListener('click', ouvrir);
+
+  // Le pseudo appartient au compte : il change aussi sur le site de SVG Studio
+  $('compte-renommer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const display_name = $('compte-nouveau-pseudo').value.trim();
+    if (display_name.length < 2) { afficher('Choisis un pseudo de 2 caractères au minimum.'); return; }
+    $('compte-renommer-valider').disabled = true;
+    try {
+      const { error } = await client.from('profiles').update({ display_name }).eq('id', joueur.id);
+      if (error) throw error;
+      const { data, error: refus } = await client.auth.updateUser({ data: { display_name } });
+      if (refus) throw refus;
+      joueur = data.user;
+      e.target.reset();
+      afficher('Ton pseudo est changé.');
+    } catch (erreur) {
+      console.warn('Pseudo refusé', erreur.code || erreur);
+      afficher("Le pseudo n'a pas pu être changé. Réessaie dans un moment.");
+    }
+    $('compte-renommer-valider').disabled = false;
+  });
   $('compte-fermer').addEventListener('click', () => fenetre.close());
   fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });
   formulaire.addEventListener('submit', valider);
@@ -277,7 +303,6 @@ window.compte = (() => {
   return {
     ouvrir,
     appeler,
-    synchroniser,
     disponible: () => !bouton.hidden,
     joueur: () => joueur,
     record: () => Math.floor(Number((lireCle('TourInfinie') || {}).Record) || 0),

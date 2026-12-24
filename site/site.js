@@ -23,6 +23,31 @@
     };
   };
 
+  // Le jeu ne garde pas le temps du record : le mesurer ici, à l'horloge de la partie (__T, scène Tour).
+  // compte.js l'envoie avec la sauvegarde.
+  const CLE_TEMPS = 'TourInfinieTemps';
+  const mesurerTemps = (fenetre) => {
+    const { gdjs } = fenetre;
+    if (!gdjs || !gdjs.registerRuntimeScenePostEventsCallback) return;
+    let partie = null, hauteur = 0, temps = 0, fini = false;
+    gdjs.registerRuntimeScenePostEventsCallback((scene) => {
+      const T = scene.__T;
+      if (!T || !(T.time >= 0)) return;
+      if (T !== partie) { partie = T; hauteur = 0; temps = 0; fini = false; }
+      if (T.maxH > hauteur) { hauteur = T.maxH; temps = T.time; }
+      const mort = T.etat === 'mort';
+      if (mort && !fini && hauteur > 0 && scene.getGame().getVariables().get('Record').getAsNumber() === hauteur) {
+        try {
+          const avant = JSON.parse(localStorage.getItem(CLE_TEMPS));
+          if (!avant || avant.Record !== hauteur || temps < avant.Temps) {
+            localStorage.setItem(CLE_TEMPS, JSON.stringify({ Record: hauteur, Temps: Math.round(temps * 10) / 10 }));
+          }
+        } catch (e) { /* navigateur sans stockage */ }
+      }
+      fini = mort;
+    });
+  };
+
   const lancer = async (voulu) => {
     // Le jeu lit sa sauvegarde au lancement : attendre celle du compte (voir compte.js)
     if (window.compte) await window.compte.avantJeu();
@@ -33,6 +58,7 @@
     jeu.allow = 'autoplay; fullscreen; gamepad';
     jeu.addEventListener('load', () => {
       choisirScene(jeu.contentWindow, SCENES[voulu]);
+      mesurerTemps(jeu.contentWindow);
       // Le clavier doit aller au jeu, pas à la page
       jeu.contentWindow.focus();
     });
