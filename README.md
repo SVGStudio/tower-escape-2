@@ -19,6 +19,15 @@ Les joueurs peuvent se connecter avec leur e-mail et un mot de passe pour retrou
 - La clé écrite dans `site/compte.js` est publique. Ne jamais mettre dans ce dépôt la clé `service_role`.
 - Si deux appareils ont joué chacun de leur côté, la progression la plus avancée est gardée, avec le meilleur record.
 
+## Accueil et classement
+« Jouer au jeu » ouvre un écran d'accueil : Jouer, Boutique, Classement, Commandes et Compte. Il est fait côté site (`site/site.js` et `site/classement.js`), donc il survit à un nouvel export du jeu.
+
+- « Jouer » lance directement une partie et « Boutique » ouvre le menu du jeu. Pour cela, `site/site.js` choisit la première scène : garder les noms de scènes `Tour` et `Menu` dans GDevelop.
+- Un joueur connecté entre dans le classement en choisissant un pseudo public. Personne n'y est ajouté sans l'avoir demandé.
+- Le classement est dans la table Supabase `classement_jeux`. Seuls le rang, le pseudo et le record sont publics.
+- Le score est lu dans la sauvegarde du compte. Un record de plus de 5000 m, ou qui monte de plus de 20 m par seconde, n'est pas pris en compte. Un tricheur patient peut quand même envoyer un faux record.
+- Pour retirer un joueur : dans Supabase, mettre `masque` à `true` sur sa ligne.
+
 ## Tester sur son ordinateur
 Dans ce dossier, lancer `python -m http.server`, puis ouvrir http://localhost:8000. Ouvrir `index.html` par un double-clic ne suffit pas : le navigateur bloque alors les fichiers du jeu.
 

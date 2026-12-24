@@ -94,6 +94,57 @@ footer{padding:28px 20px;color:#d9caf5;text-align:center;font-size:15px}
 #cadre{flex:1;min-height:0;background:#000}
 #cadre iframe{display:block;width:100%;height:100%;border:0}
 
+#lecteur [hidden]{display:none}
+#accueil{color:var(--encre);position:relative;display:flex;flex:1;min-height:0;overflow-y:auto;background:url(lave.webp) center bottom/auto 74px repeat-x,url(mur.webp) center bottom/1100px auto;background-color:var(--mur)}
+.ecran{width:min(960px,100% - 40px);margin:auto;padding-block:24px 98px}
+.ecran .titre{font-size:clamp(40px,6vw,64px);text-align:center;outline:0}
+.ecran .jouer{cursor:pointer}
+.menu{display:grid;grid-template-columns:minmax(0,300px) minmax(0,480px);justify-content:center;align-items:center;gap:56px}
+.menu .heros{height:auto;transform-origin:50% 100%;animation:saut 1.5s infinite}
+.choix{display:grid;gap:18px}
+.menu .titre{font-size:clamp(44px,7vw,72px)}
+.score{justify-self:center;padding:8px 18px;border-radius:14px;background:var(--encre);color:#fff;font-weight:800;text-align:center}
+.boutons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.boutons button{min-height:60px;padding:8px 10px;border:4px solid var(--encre);border-radius:18px;background:var(--or);box-shadow:0 5px 0 var(--encre);color:var(--encre);font:400 19px/1.1 var(--bulle);cursor:pointer}
+.boutons button:hover{background:#fff}
+.boutons button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
+.panneau{width:min(560px,100%);margin:20px auto 0;padding:22px;border:5px solid var(--encre);border-radius:24px;background:var(--clair)}
+.panneau p:empty{display:none}
+.panneau button{min-height:48px;margin-top:12px;padding:0 18px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:var(--encre);font:800 17px Nunito,system-ui,sans-serif;cursor:pointer}
+.panneau button:hover:enabled{filter:brightness(1.08)}
+.panneau button:disabled{opacity:.6;cursor:default}
+.panneau #classement-valider,.panneau #classement-connexion{width:100%;background:var(--or)}
+.panneau table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:18px;font-weight:800}
+.panneau th{padding:0 14px;font-size:14px;text-align:left}
+.panneau td{padding:10px 14px;background:#fff;overflow-wrap:anywhere}
+.panneau td:first-child{width:76px;border-radius:12px 0 0 12px;font:400 20px/1.2 var(--bulle)}
+.panneau td:last-child{border-radius:0 12px 12px 0;white-space:nowrap}
+.panneau :is(th,td):last-child{text-align:right}
+.panneau .moi td{background:var(--or)}
+#classement-invite,#classement-form,#classement-moi,#classement-message{margin-top:16px}
+.panneau label{display:block;font-weight:800}
+.panneau input{display:block;width:100%;min-height:48px;margin:4px 0 8px;padding:0 14px;border:3px solid var(--encre);border-radius:14px;background:#fff;color:inherit;font:600 17px Nunito,system-ui,sans-serif}
+.panneau small{display:block;font-size:14px}
+.panneau dl{display:grid;gap:16px;margin-bottom:18px}
+.panneau dl div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:16px}
+.panneau dt{display:flex;gap:8px}
+@media(max-width:760px),(max-height:520px){
+  .menu{gap:20px 36px}
+  .panneau{padding:16px}
+}
+@media(max-width:640px){
+  .menu{grid-template-columns:minmax(0,420px)}
+  .menu .heros{width:min(130px,20svh);margin-inline:auto}
+  .boutons button{padding-inline:4px;font-size:clamp(15px,4.6vw,19px)}
+}
+@media(max-height:520px){
+  .ecran{padding-block:14px 60px}
+  #accueil{background-size:auto 44px,820px auto}
+  .menu .titre{font-size:36px}
+  .menu .heros{max-height:230px;width:auto;margin-inline:auto}
+  .choix{gap:10px}.boutons{gap:10px;margin-top:4px}.boutons button{min-height:46px}
+}
+
 #compte{width:min(440px,100% - 32px);padding:0;border:5px solid var(--encre);border-radius:24px;background:var(--clair);color:var(--encre)}
 #compte::backdrop{background:rgb(43 23 69/.75)}
 #compte .contenu{position:relative;padding:26px 26px 28px}
@@ -140,6 +191,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:460px){.cartes{grid-template-columns:minmax(0,1fr)}.commandes dl{gap:22px 14px}kbd{min-width:52px;height:54px;padding:0 12px;font-size:17px}}
 @media(min-width:761px) and (max-width:1000px) and (orientation:landscape){.pilier{width:84px}.gauche{left:-42px}.droite{right:-42px}.accroche{left:64px;width:48%}.scene{right:56px;width:36%}}
 @media(max-height:520px) and (min-width:761px){.hero{height:430px}.accroche{top:42%}.accroche p{margin:10px 0 14px;font-size:16px}.hero h1{font-size:44px}.jouer{padding:12px 30px 14px}.accroche small{margin-top:18px}.scene{width:min(330px,34%)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.he{animation:none}.jouer{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.he,.menu .heros{animation:none}.jouer{transition:none}}
 .uni{white-space:nowrap}
 @media(min-width:1001px) and (max-width:1300px){.accroche{left:130px;width:38%}.scene{right:90px}}

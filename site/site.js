@@ -1,54 +1,91 @@
-// Ouvre le jeu par-dessus le site. Sans JavaScript, le bouton mène directement à jeu/index.html.
+// Ouvre le jeu par-dessus le site, en commençant par son écran d'accueil.
+// Sans JavaScript, le bouton mène directement à jeu/index.html.
 (() => {
-  const lecteur = document.getElementById('lecteur');
-  const cadre = document.getElementById('cadre');
-  const plein = document.getElementById('plein');
+  const $ = (id) => document.getElementById(id);
+  const lecteur = $('lecteur');
+  const cadre = $('cadre');
+  const accueil = $('accueil');
+  const plein = $('plein');
   if (!lecteur.showModal) return;
 
-  const ouvrir = async () => {
-    if (lecteur.open) return;
-    cadre.replaceChildren();
-    document.querySelectorAll('video').forEach((v) => v.pause());
-    lecteur.showModal();
+  // Ecrans qui lancent le jeu, avec la scène GDevelop à ouvrir
+  const SCENES = { partie: 'Tour', boutique: 'Menu' };
+  let ecran = null;
+
+  // Le jeu choisit seul sa première scène (Demarrage) : la remplacer par celle demandée
+  const choisirScene = (fenetre, scene) => {
+    const outils = fenetre.gdjs && fenetre.gdjs.evtTools.runtimeScene;
+    if (!outils) return;
+    const origine = outils.replaceScene;
+    outils.replaceScene = (depuis, nom, ...reste) => {
+      outils.replaceScene = origine;
+      return origine(depuis, Object.values(SCENES).includes(nom) ? scene : nom, ...reste);
+    };
+  };
+
+  const lancer = async (voulu) => {
     // Le jeu lit sa sauvegarde au lancement : attendre celle du compte (voir compte.js)
     if (window.compte) await window.compte.avantJeu();
-    if (!lecteur.open || cadre.firstElementChild) return;
+    if (ecran !== voulu || cadre.firstElementChild) return;
     const jeu = document.createElement('iframe');
     jeu.src = 'jeu/index.html';
     jeu.title = 'Tower Escape 2';
     jeu.allow = 'autoplay; fullscreen; gamepad';
-    // Le clavier doit aller au jeu, pas à la page
-    jeu.addEventListener('load', () => jeu.contentWindow.focus());
+    jeu.addEventListener('load', () => {
+      choisirScene(jeu.contentWindow, SCENES[voulu]);
+      // Le clavier doit aller au jeu, pas à la page
+      jeu.contentWindow.focus();
+    });
     cadre.replaceChildren(jeu);
   };
 
   // Retirer l'iframe arrête le jeu et sa musique
-  const fermer = () => {
+  const arreter = () => {
     if (document.fullscreenElement) document.exitFullscreen();
-    if (lecteur.open) lecteur.close();
+    if (!cadre.firstElementChild) return;
     cadre.replaceChildren();
     if (window.compte) window.compte.apresJeu();
   };
 
-  // Le bouton « retour » du navigateur ferme le jeu au lieu de quitter le site
-  const quitter = () => (history.state && history.state.jeu ? history.back() : fermer());
+  // voulu : accueil, classement, commandes, partie, boutique, ou null pour revenir au site
+  const montrer = (voulu) => {
+    if (voulu === ecran) return;
+    ecran = voulu;
+    arreter();
+    if (!voulu) { if (lecteur.open) lecteur.close(); return; }
+    const enJeu = voulu in SCENES;
+    cadre.hidden = !enJeu;
+    accueil.hidden = enJeu;
+    plein.hidden = !enJeu || !document.fullscreenEnabled;
+    $('quitter').textContent = voulu === 'accueil' ? 'Retour au site' : "Retour à l'accueil";
+    accueil.querySelectorAll('[data-ecran]').forEach((e) => { e.hidden = e.dataset.ecran !== voulu; });
+    if (!lecteur.open) {
+      document.querySelectorAll('video').forEach((v) => v.pause());
+      lecteur.showModal();
+    }
+    if (enJeu) { lancer(voulu); return; }
+    accueil.scrollTop = 0;
+    accueil.querySelector(voulu === 'accueil' ? '.jouer' : `[data-ecran="${voulu}"] h2`).focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('ecran', { detail: voulu }));
+  };
+
+  // Chaque écran a son étape dans l'historique : le bouton « retour » du navigateur revient d'un écran
+  const aller = (voulu) => { history.pushState({ ecran: voulu }, ''); montrer(voulu); };
+  const quitter = () => (history.state && history.state.ecran ? history.back() : montrer(null));
 
   document.querySelectorAll('[data-jouer]').forEach((b) => b.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    history.pushState({ jeu: true }, '');
-    ouvrir();
+    aller('accueil');
   }));
-  window.addEventListener('popstate', (e) => (e.state && e.state.jeu ? ouvrir() : fermer()));
-  if (history.state && history.state.jeu) history.replaceState(null, '');
-  lecteur.addEventListener('cancel', (e) => { e.preventDefault(); quitter(); });
-  document.getElementById('quitter').addEventListener('click', quitter);
+  accueil.querySelectorAll('[data-vers]').forEach((b) => b.addEventListener('click', () => aller(b.dataset.vers)));
+  window.addEventListener('popstate', (e) => montrer((e.state && e.state.ecran) || null));
+  if (history.state && history.state.ecran) history.replaceState(null, '');
+  lecteur.addEventListener('cancel', (e) => { if (e.target !== lecteur) return; e.preventDefault(); quitter(); });
+  $('quitter').addEventListener('click', quitter);
 
-  if (document.fullscreenEnabled) {
-    plein.hidden = false;
-    plein.addEventListener('click', () => {
-      const jeu = cadre.firstElementChild;
-      if (jeu) cadre.requestFullscreen().then(() => jeu.contentWindow.focus()).catch(() => {});
-    });
-  }
+  plein.addEventListener('click', () => {
+    const jeu = cadre.firstElementChild;
+    if (jeu) cadre.requestFullscreen().then(() => jeu.contentWindow.focus()).catch(() => {});
+  });
 })();

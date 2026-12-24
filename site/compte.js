@@ -137,6 +137,7 @@ window.compte = (() => {
     $('compte-or').textContent = Math.floor(Number(p.Or) || 0).toLocaleString('fr-FR');
     $('compte-record').textContent = `${Math.floor(Number(p.Record) || 0)} m`;
     if (message !== undefined) $('compte-message').textContent = message;
+    document.dispatchEvent(new Event('compte')); // l'accueil et le classement se mettent à jour
   };
 
   // --- Connexion ---
@@ -223,7 +224,8 @@ window.compte = (() => {
     $('compte-quitter').disabled = false;
   };
 
-  bouton.addEventListener('click', () => { afficher(); fenetre.showModal(); });
+  const ouvrir = () => { afficher(); fenetre.showModal(); };
+  bouton.addEventListener('click', ouvrir);
   $('compte-fermer').addEventListener('click', () => fenetre.close());
   fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });
   formulaire.addEventListener('submit', valider);
@@ -253,7 +255,32 @@ window.compte = (() => {
     }).catch((e) => console.warn('Compte indisponible', e));
   }
 
+  // Appelle une fonction de la base. Les visiteurs sans compte n'ont pas besoin de la bibliothèque.
+  const appeler = async (fonction, args) => {
+    // Laisser d'abord partir la sauvegarde en cours : le classement en dépend
+    await Promise.race([pret.then(() => enCours), new Promise((r) => setTimeout(r, 4000))]);
+    const parametres = { p_jeu: JEU, ...args };
+    if (joueur) {
+      const { data, error } = await client.rpc(fonction, parametres);
+      if (error) throw error;
+      return data;
+    }
+    const reponse = await fetch(`${URL_SUPABASE}/rest/v1/rpc/${fonction}`, {
+      method: 'POST',
+      headers: { apikey: CLE_PUBLIQUE, 'Content-Type': 'application/json' },
+      body: JSON.stringify(parametres),
+    });
+    if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
+    return reponse.json();
+  };
+
   return {
+    ouvrir,
+    appeler,
+    synchroniser,
+    disponible: () => !bouton.hidden,
+    joueur: () => joueur,
+    record: () => Math.floor(Number((lireCle('TourInfinie') || {}).Record) || 0),
     // Attendre la sauvegarde du compte avant de lancer le jeu, sans jamais le bloquer longtemps
     avantJeu: () => Promise.race([pret.then(synchroniser), new Promise((r) => setTimeout(r, 4000))]),
     apresJeu: () => { clearTimeout(minuteur); synchroniser(); },

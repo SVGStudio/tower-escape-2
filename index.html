@@ -122,7 +122,61 @@
     <button type="button" id="quitter">Retour au site</button>
     <button type="button" id="plein" hidden>Plein écran</button>
   </div>
-  <div id="cadre"></div>
+  <div id="cadre" hidden></div>
+  <div id="accueil">
+    <section class="ecran menu" data-ecran="accueil">
+      <img class="heros" src="site/heros.webp" alt="" width="300" height="426">
+      <div class="choix">
+        <h2 class="titre">Tower Escape&nbsp;2</h2>
+        <p class="score" id="accueil-record" hidden></p>
+        <button type="button" class="jouer" data-vers="partie" autofocus>Jouer</button>
+        <div class="boutons">
+          <button type="button" data-vers="boutique">Boutique</button>
+          <button type="button" data-vers="classement">Classement</button>
+          <button type="button" data-vers="commandes">Commandes</button>
+          <button type="button" id="accueil-compte">Compte</button>
+        </div>
+      </div>
+    </section>
+    <section class="ecran" data-ecran="classement" hidden>
+      <h2 class="titre" tabindex="-1">Classement</h2>
+      <div class="panneau">
+        <p id="classement-etat" role="status"></p>
+        <button type="button" id="classement-reessayer" hidden>Réessayer</button>
+        <table id="classement-liste" hidden>
+          <thead><tr><th scope="col">Rang</th><th scope="col">Pseudo</th><th scope="col">Record</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="classement-invite" hidden>
+          <p>Connecte-toi pour entrer dans le classement avec ton record.</p>
+          <button type="button" id="classement-connexion">Se connecter</button>
+        </div>
+        <form id="classement-form" hidden>
+          <label>Pseudo public <input id="classement-pseudo" type="text" autocomplete="off" minlength="3" maxlength="20" required></label>
+          <small>Tout le monde verra ce pseudo et ton record. N'utilise pas ton vrai nom.</small>
+          <button type="submit" id="classement-valider">Entrer dans le classement</button>
+        </form>
+        <div id="classement-moi" hidden>
+          <p id="classement-place"></p>
+          <button type="button" id="classement-changer">Changer de pseudo</button>
+          <button type="button" id="classement-quitter">Quitter le classement</button>
+        </div>
+        <p id="classement-message" role="status"></p>
+      </div>
+    </section>
+    <section class="ecran" data-ecran="commandes" hidden>
+      <h2 class="titre" tabindex="-1">Commandes</h2>
+      <div class="panneau">
+        <dl>
+          <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Bouger (ou ZQSD, WASD)</dd></div>
+          <div><dt><kbd>Espace</kbd></dt><dd>Sauter</dd></div>
+          <div><dt><kbd>Maj</kbd><kbd>X</kbd></dt><dd>Dash, à acheter dans la boutique</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Couper ou remettre le son</dd></div>
+        </dl>
+        <p>Sur téléphone et tablette, des boutons tactiles s'affichent pendant la partie.</p>
+      </div>
+    </section>
+  </div>
 </dialog>
 
 <dialog id="compte" aria-labelledby="compte-titre">
@@ -152,5 +206,6 @@
 
 <script src="site/compte.js"></script>
 <script src="site/site.js"></script>
+<script src="site/classement.js"></script>
 </body>
 </html>
