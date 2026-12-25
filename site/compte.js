@@ -258,6 +258,34 @@ window.compte = (() => {
   $('compte-mode').addEventListener('click', () => { choisirMode(!creation); afficher(''); });
   $('compte-quitter').addEventListener('click', deconnecter);
 
+  // --- Temps de jeu total ---
+  // Affiché dans « Mes jeux » sur le site de SVG Studio. Compté pour un joueur connecté,
+  // tant que le jeu est ouvert et visible, puis envoyé toutes les minutes.
+  let secondes = 0, depuis = 0, compter = false, ouvert = false;
+  const envoyerTempsDeJeu = async (p_secondes, p_lancement) => {
+    try {
+      const { error } = await client.rpc('temps_jeu_ajouter', { p_jeu: JEU, p_secondes, p_lancement });
+      if (error) throw error;
+    } catch (e) {
+      console.warn('Temps de jeu non enregistré', e);
+      secondes += p_secondes; // renvoyé avec la minute suivante
+    }
+  };
+  const mesurerTempsDeJeu = (envoyer) => {
+    const maintenant = performance.now();
+    // 15 s au plus d'un coup : la mise en veille de l'appareil ne compte pas
+    if (compter) secondes += Math.min((maintenant - depuis) / 1000, 15);
+    depuis = maintenant;
+    const avant = ouvert;
+    ouvert = !!joueur && jeuOuvert();
+    compter = ouvert && !document.hidden;
+    if (!joueur) { secondes = 0; return; }
+    if (ouvert && !avant) envoyerTempsDeJeu(0, true);
+    const entieres = Math.floor(secondes);
+    if (entieres >= (envoyer ? 1 : 60)) { secondes -= entieres; envoyerTempsDeJeu(entieres, false); }
+  };
+  setInterval(mesurerTempsDeJeu, 5000);
+
   // --- Quand synchroniser ---
   let minuteur;
   // Le jeu, dans son iframe, vient d'écrire sa sauvegarde
@@ -266,7 +294,7 @@ window.compte = (() => {
     clearTimeout(minuteur);
     minuteur = setTimeout(synchroniser, 1500);
   });
-  document.addEventListener('visibilitychange', () => { clearTimeout(minuteur); synchroniser(); });
+  document.addEventListener('visibilitychange', () => { clearTimeout(minuteur); synchroniser(); mesurerTempsDeJeu(true); });
   window.addEventListener('online', synchroniser);
 
   // --- Démarrage ---
@@ -308,6 +336,6 @@ window.compte = (() => {
     record: () => Math.floor(Number((lireCle('TourInfinie') || {}).Record) || 0),
     // Attendre la sauvegarde du compte avant de lancer le jeu, sans jamais le bloquer longtemps
     avantJeu: () => Promise.race([pret.then(synchroniser), new Promise((r) => setTimeout(r, 4000))]),
-    apresJeu: () => { clearTimeout(minuteur); synchroniser(); },
+    apresJeu: () => { clearTimeout(minuteur); synchroniser(); mesurerTempsDeJeu(true); },
   };
 })();

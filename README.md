@@ -16,6 +16,7 @@ Les joueurs peuvent se connecter avec leur e-mail et un mot de passe pour retrou
 
 - `site/compte.js` gère la connexion et recopie la sauvegarde du jeu dans Supabase. Rien n'est ajouté dans `jeu/`.
 - Les comptes sont ceux du site de SVG Studio (projet Supabase `SVG-Studios---Site`). La progression est dans la table `sauvegardes_jeux`. Chaque joueur ne voit que sa ligne.
+- Le temps de jeu total d'un joueur connecté est mesuré par `site/compte.js` et rangé dans la table `temps_jeux`. Il s'affiche dans « Mon espace > Mes jeux » sur le site de SVG Studio.
 - La clé écrite dans `site/compte.js` est publique. Ne jamais mettre dans ce dépôt la clé `service_role`.
 - Si deux appareils ont joué chacun de leur côté, la progression la plus avancée est gardée, avec le meilleur record.
 
