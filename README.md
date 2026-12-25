@@ -25,7 +25,7 @@ Les joueurs peuvent se connecter avec leur e-mail et un mot de passe pour retrou
 - « Jouer » lance directement une partie et « Boutique » ouvre le menu du jeu. Pour cela, `site/site.js` choisit la première scène : garder les noms de scènes `Tour` et `Menu` dans GDevelop.
 - Un joueur connecté entre tout seul dans le classement dès que son record est sauvegardé.
 - Le classement est dans la table Supabase `classement_jeux`. Seuls le rang, le pseudo, le record et le temps sont publics.
-- Le pseudo est celui du compte. Un nom complet est réduit au prénom, et un pseudo tiré de l'e-mail devient « Joueur xxxx ». Le joueur peut le changer dans « Mon compte ».
+- Le pseudo est celui du compte. Seul un nom complet est réduit au prénom. Le joueur peut le changer dans « Mon compte ».
 - Le temps est la durée de jeu pour atteindre le record. `site/site.js` le mesure pendant la partie avec les variables `__T.time`, `__T.maxH` et `__T.etat` de la scène `Tour`. Les records plus anciens n'ont pas de temps.
 - Le score est lu dans la sauvegarde du compte. Un record de plus de 5000 m, ou qui monte de plus de 20 m par seconde, n'est pas pris en compte. Un tricheur patient peut quand même envoyer un faux record.
 - Pour retirer un joueur : dans Supabase, mettre `masque` à `true` sur sa ligne.
