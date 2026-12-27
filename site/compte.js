@@ -1,5 +1,5 @@
 // Comptes joueurs : connexion par e-mail et sauvegarde en ligne, avec Supabase.
-// Ce sont les mêmes comptes que sur le site de SVG Studio.
+// Ce sont les mêmes comptes que sur le site de SVG Studio, où se fait l'inscription.
 // Tout se passe côté site : le jeu écrit dans le navigateur, et cette page recopie sa sauvegarde
 // dans le compte. Un nouvel export du jeu dans jeu/ ne change donc rien ici.
 window.compte = (() => {
@@ -166,28 +166,9 @@ window.compte = (() => {
   }));
 
   const formulaire = $('compte-connexion');
-  let creation = false;
-  const choisirMode = (creer) => {
-    creation = creer;
-    $('compte-champ-pseudo').hidden = !creer;
-    $('compte-pseudo').disabled = !creer;
-    $('compte-mdp').autocomplete = creer ? 'new-password' : 'current-password';
-    $('compte-mdp').minLength = creer ? 8 : 1;
-    $('compte-aide-mdp').hidden = !creer;
-    $('compte-valider').textContent = creer ? 'Créer mon compte' : 'Se connecter';
-    $('compte-mode').textContent = creer ? "J'ai déjà un compte" : 'Créer un compte';
-  };
-
   const ERREURS = {
     invalid_credentials: 'Adresse e-mail ou mot de passe incorrect.',
     email_not_confirmed: "Ouvre d'abord le lien de confirmation reçu par e-mail.",
-    user_already_exists: 'Cette adresse a déjà un compte. Connecte-toi avec ton mot de passe.',
-    email_exists: 'Cette adresse a déjà un compte. Connecte-toi avec ton mot de passe.',
-    weak_password: 'Ce mot de passe est trop simple. Choisis-en un plus long.',
-    email_address_invalid: "Cette adresse e-mail n'est pas acceptée.",
-    signup_disabled: "Les inscriptions sont fermées pour l'instant.",
-    email_address_not_authorized: "L'e-mail de confirmation n'a pas pu partir. Réessaie plus tard.",
-    over_email_send_rate_limit: "L'e-mail de confirmation n'a pas pu partir. Réessaie plus tard.",
     over_request_rate_limit: "Trop d'essais. Attends quelques minutes.",
   };
 
@@ -199,15 +180,9 @@ window.compte = (() => {
     afficher('');
     try {
       await charger();
-      const { data, error } = creation
-        ? await client.auth.signUp({ email, password, options: { data: { display_name: $('compte-pseudo').value.trim() } } })
-        : await client.auth.signInWithPassword({ email, password });
+      const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
       formulaire.reset();
-      if (!data.session) {
-        choisirMode(false);
-        afficher('Ouvre le lien de confirmation envoyé par e-mail, puis connecte-toi ici.');
-      }
     } catch (erreur) {
       console.warn('Connexion refusée', erreur.code || erreur);
       afficher(ERREURS[erreur.code] || 'La connexion ne répond pas. Réessaie dans un moment.');
@@ -255,7 +230,6 @@ window.compte = (() => {
   $('compte-fermer').addEventListener('click', () => fenetre.close());
   fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });
   formulaire.addEventListener('submit', valider);
-  $('compte-mode').addEventListener('click', () => { choisirMode(!creation); afficher(''); });
   $('compte-quitter').addEventListener('click', deconnecter);
 
   // --- Temps de jeu total ---
