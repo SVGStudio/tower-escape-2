@@ -78,7 +78,7 @@ gdjs.MenuCode.GDTexteMissionObjects2= [];
 gdjs.MenuCode.GDTexteMissionObjects3= [];
 
 
-gdjs.MenuCode.userFunc0xba73c8 = function GDJSInlineCode(runtimeScene) {
+gdjs.MenuCode.userFunc0x1b6dbe0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // === Menu : sauvegarde, boutique d'améliorations, renaissance, bouton JOUER ===
 const M = runtimeScene.__M || (runtimeScene.__M = {});
@@ -131,6 +131,7 @@ const cx = gdjs.evtTools.input.getCursorX(runtimeScene, 'UI', 0);
 const cy = gdjs.evtTools.input.getCursorY(runtimeScene, 'UI', 0);
 let clicked = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, 'Left') && !TI.pub;
 if (TI.son(runtimeScene, C, clicked)) clicked = false;
+TI.reglages(runtimeScene, C);
 const over = (o) => o && o.isVisible() && o.insideObject(cx, cy);
 
 // Récompense quotidienne : une série de 7 jours, de plus en plus grosse
@@ -352,7 +353,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.MenuCode.userFunc0xba73c8(runtimeScene);
+gdjs.MenuCode.userFunc0x1b6dbe0(runtimeScene);
 
 }
 

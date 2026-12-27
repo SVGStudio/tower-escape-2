@@ -114,7 +114,7 @@ gdjs.TourCode.GDFondLaveObjects2= [];
 gdjs.TourCode.GDFondLaveObjects3= [];
 
 
-gdjs.TourCode.userFunc0x98f6f0 = function GDJSInlineCode(runtimeScene) {
+gdjs.TourCode.userFunc0xe9ab90 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // === Démarrage : lit la sauvegarde, règle le joueur, crée le bas de la tour ===
 const T = runtimeScene.__T || (runtimeScene.__T = {});
@@ -232,7 +232,7 @@ if (!T.ok) {
   TI.gameplay(true);
 }
 };
-gdjs.TourCode.userFunc0x1bca1c8 = function GDJSInlineCode(runtimeScene) {
+gdjs.TourCode.userFunc0xe63970 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // === Contrôles : clavier + boutons tactiles, double saut, dash ===
 const T = runtimeScene.__T;
@@ -256,6 +256,29 @@ if (T && T.etat === 'jeu') {
     if (hit('BtnSaut')) jump = true;
     if (hit('BtnDash')) dash = true;
   }
+  // Réglage "SLIDE FINGER" : le héros suit le glissement du doigt, et s'arrête quand le doigt s'arrête
+  if (gdjs.__TI.doigt) {
+    const D = T.doigt || (T.doigt = { vus: [], id: null, x: 0, reste: 0, sens: 0 });
+    const ids = im.getAllTouchIdentifiers().slice(), souris = gdjs.InputManager.MOUSE_TOUCH_ID || 1;
+    const ou = (id) => ui.convertCoords(im.getTouchX(id), im.getTouchY(id), 0);
+    if (!ids.includes(D.id)) { D.id = null; D.reste = 0; D.sens = 0; }
+    // Un doigt posé sur SAUT ou DASH ne dirige pas le héros
+    for (const id of ids) if (D.id === null && id !== souris && !D.vus.includes(id)) {
+      const p = ou(id);
+      if (!['BtnSaut', 'BtnDash'].some((n) => btn(n).some((b) => b.isVisible() && b.insideObject(p[0], p[1])))) { D.id = id; D.x = p[0]; D.heros = T.J.getX(); }
+    }
+    D.vus = ids;
+    if (D.id !== null) {
+      const x = ou(D.id)[0], hx = T.J.getX();
+      // Distance encore à parcourir : 1,6 fois le glissement, moins ce que le héros a déjà fait
+      D.reste = Math.max(-320, Math.min(320, D.reste + (x - D.x) * 1.6 - (hx - D.heros)));
+      D.x = x; D.heros = hx;
+      if (D.sens !== 0 && D.reste * D.sens < 14) D.sens = 0;
+      if (D.sens === 0 && Math.abs(D.reste) > 30) D.sens = Math.sign(D.reste);
+      if (D.sens < 0) left = true;
+      if (D.sens > 0) right = true;
+    }
+  } else T.doigt = null;
   const jumpPressed = jump && !T.prevJump;
   const dashPressed = dash && !T.prevDash;
   T.prevJump = jump; T.prevDash = dash;
@@ -294,7 +317,7 @@ if (T && T.etat === 'jeu') {
   }
 }
 };
-gdjs.TourCode.userFunc0x15306b0 = function GDJSInlineCode(runtimeScene) {
+gdjs.TourCode.userFunc0x10a5a48 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // === Monde : génération infinie, plateformes spéciales, pièces, lave ===
 const T = runtimeScene.__T;
@@ -404,7 +427,7 @@ if (T) {
   }
 }
 };
-gdjs.TourCode.userFunc0x1429e80 = function GDJSInlineCode(runtimeScene) {
+gdjs.TourCode.userFunc0x1f4d308 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // === Héros : animations par code, caméra, affichage, missions, écran de fin ===
 const T = runtimeScene.__T, TI = gdjs.__TI;
@@ -550,7 +573,7 @@ if (T) {
   const tm = txt('TexteMission');
   if (tm) { tm.setX(C.g + 24); tm.setY(C.h + 80); tm.setText(mi.texte + '  ' + fait + '/' + mi.but); }
   const visible = { BtnGauche: [C.g + 24, C.b - 146], BtnDroite: [C.g + 164, C.b - 146], BtnSaut: [C.d - 164, C.b - 166], BtnDash: [C.d - 290, C.b - 130] };
-  for (const n in visible) { const b = txt(n); if (b) { b.setX(visible[n][0]); b.setY(visible[n][1]); b.hide(!mob || T.etat !== 'jeu' || (n === 'BtnDash' && T.dashLvl === 0)); } }
+  for (const n in visible) { const b = txt(n); if (b) { b.setX(visible[n][0]); b.setY(visible[n][1]); b.hide(!mob || T.etat !== 'jeu' || (n === 'BtnDash' && T.dashLvl === 0) || (TI.doigt && (n === 'BtnGauche' || n === 'BtnDroite'))); } }
   const dg = txt('Danger');
   if (dg) {
     const prox = T.etat === 'jeu' ? Math.max(0, 1 - (T.L.getY() - feetY) / 130) : 0;
@@ -566,13 +589,14 @@ if (T) {
   if (ti) {
     ti.setX(240); ti.setWrapping(true); ti.setWrappingWidth(800); ti.setY(T.etat === 'jeu' ? 540 : 636);
     if (T.infoTime > 0) { ti.setText(T.info); T.infoTime -= dt; }
-    else ti.setText(aide ? 'Climb! Do not touch the lava!' : '');
+    else ti.setText(!aide ? '' : mob && TI.doigt && !T.aBouge ? 'Slide your finger left or right to move!' : 'Climb! Do not touch the lava!');
   }
 
   const V = runtimeScene.getVariables();
   V.get('Mort').setBoolean(T.etat !== 'jeu');
   let clic = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, 'Left') && !TI.pub;
   if (TI.son(runtimeScene, C, clic)) clic = false;
+  TI.reglages(runtimeScene, C);
 
   // Écran de fin
   if (T.etat !== 'jeu' && T.deadTime > 0.9) {
@@ -928,7 +952,7 @@ if (isConditionTrue_0) {
 {
 
 
-gdjs.TourCode.userFunc0x98f6f0(runtimeScene);
+gdjs.TourCode.userFunc0xe9ab90(runtimeScene);
 
 }
 
@@ -936,7 +960,7 @@ gdjs.TourCode.userFunc0x98f6f0(runtimeScene);
 {
 
 
-gdjs.TourCode.userFunc0x1bca1c8(runtimeScene);
+gdjs.TourCode.userFunc0xe63970(runtimeScene);
 
 }
 
@@ -944,7 +968,7 @@ gdjs.TourCode.userFunc0x1bca1c8(runtimeScene);
 {
 
 
-gdjs.TourCode.userFunc0x15306b0(runtimeScene);
+gdjs.TourCode.userFunc0x10a5a48(runtimeScene);
 
 }
 
@@ -952,7 +976,7 @@ gdjs.TourCode.userFunc0x15306b0(runtimeScene);
 {
 
 
-gdjs.TourCode.userFunc0x1429e80(runtimeScene);
+gdjs.TourCode.userFunc0x1f4d308(runtimeScene);
 
 }
 

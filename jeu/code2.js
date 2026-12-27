@@ -26,7 +26,7 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtsExt__CrazyGamesAdApi__LoadS
 }
 
 
-};gdjs.DemarrageCode.userFunc0xba73c8 = function GDJSInlineCode(runtimeScene) {
+};gdjs.DemarrageCode.userFunc0x1b6dbe0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 const TI = gdjs.__TI;
 const B = runtimeScene.__B || (runtimeScene.__B = { t0: Date.now() });
@@ -75,7 +75,7 @@ gdjs.DemarrageCode.eventsList0(runtimeScene);} //End of subevents
 {
 
 
-gdjs.DemarrageCode.userFunc0xba73c8(runtimeScene);
+gdjs.DemarrageCode.userFunc0x1b6dbe0(runtimeScene);
 
 }
 
