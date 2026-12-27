@@ -175,12 +175,11 @@
     <h2 id="compte-titre">Ton compte</h2>
     <form id="compte-connexion">
       <p>Connecte-toi pour retrouver ton or, tes améliorations et ton record sur ordinateur et sur téléphone. Ton compte du site SVG Studio marche ici aussi.</p>
-      <label id="compte-champ-pseudo" hidden>Pseudo <input id="compte-pseudo" type="text" autocomplete="nickname" minlength="2" maxlength="24" pattern="[^@]*" title="Sans @" required disabled></label>
       <label>Adresse e-mail <input id="compte-email" type="email" autocomplete="username" required></label>
       <label>Mot de passe <input id="compte-mdp" type="password" autocomplete="current-password" required></label>
-      <small id="compte-aide-mdp" hidden>8 caractères au minimum. Ton pseudo, ton record et ton temps s'affichent dans le classement public. Ton <span class="uni">adresse e-mail</span> et le reste de ta progression restent privés.</small>
       <button type="submit" id="compte-valider">Se connecter</button>
-      <button type="button" id="compte-mode">Créer un compte</button>
+      <a id="compte-creer" href="https://site.svgstudios.workers.dev/signup" target="_blank" rel="noopener">Créer un compte sur le site SVG Studio</a>
+      <small>L'inscription s'ouvre dans un nouvel onglet. Ensuite, reviens ici et connecte-toi. Ton prénom, ton record et ton temps s'afficheront dans le classement public, et tu pourras choisir un pseudo ici.</small>
     </form>
     <div id="compte-joueur" hidden>
       <p id="compte-nom"></p>
